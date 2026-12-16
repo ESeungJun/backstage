@@ -107,7 +107,7 @@ swift test                     # 테스트 (XCTest 가 없으면 DEVELOPER_DIR=/
 | `docs/` | 설계서, 결정 기록, QA 체크, 디자인 시스템 |
 | `VERSION` | 앱 버전. 릴리스 태그와 같아야 함(`v2.0.0`) |
 
-push와 PR마다 `.github/workflows/ci.yml`이 `swift build`와 `swift test`를 돌립니다.
+push와 PR마다 `.github/workflows/ci.yml`이 `swift build`와 `swift test`, 그리고 코드 규칙 검사(`scripts/harness/`, 규칙표는 `docs/RULES.md`)를 돌립니다.
 `v*` 태그를 push하면 GitHub Actions가 유니버설 앱을 빌드해 Developer ID로 서명하고, 앱과 DMG를 공증받아 `Backstage-macOS.dmg`를 릴리스로 올립니다.
 필요한 Secrets: `MAC_CERT_P12`, `MAC_CERT_PASSWORD`, `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`.
 
