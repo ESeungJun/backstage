@@ -137,5 +137,15 @@ check "extglob 문자도 이스케이프(+(x) 가 x 를 덮지 않음)" 'printf 
 reset; put src/a.css '.a { color: #fff; }\n'; base tokens.allow >/dev/null
 check "예외 파일이 없으면 만듦" 'grep -q "^src/a.css  # 기준선" "$work/tokens.allow"'
 
+# 2026-12-16 리뷰(#4): Swift 색 생성자(숫자 성분)를 못 봤다
+for c in 'static let ink = Color(red: 0.1, green: 0.1, blue: 0.12)' 'layer.backgroundColor = NSColor(white: 0.8, alpha: 1).cgColor' \
+         'let c = NSColor(srgbRed: 1, green: 0.9, blue: 0.8, alpha: 1)' 'let u = UIColor(hue: 0.5, saturation: 1, brightness: 1, alpha: 1)' \
+         'let g = CGColor(gray: 0.5, alpha: 1)' 'let d = Color( white : 0.6).opacity(a)'; do
+  reset; put Sources/App/V.swift "$c\n"
+  check "Swift 색 생성자를 잡음: $c" '! run >/dev/null'
+done
+reset; put Sources/App/V.swift 'let c = Color.accentColor\nlet t = Text("red: 1")\nlet x = Color(nsColor: .labelColor)\n'
+check "시스템 색·글자 속 red: 는 안 잡음" 'run >/dev/null'
+
 echo "check-tokens 시험: 통과 $pass, 실패 $fail"
 [ "$fail" = 0 ]
