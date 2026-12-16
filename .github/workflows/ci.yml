@@ -16,3 +16,17 @@ jobs:
         run: swift build
       - name: 테스트
         run: swift test
+      # 구현 하네스(code-harness, #2): 규칙표 · 구조 규칙 · 토큰 · 기능 지도 · 하네스 시험. docs/RULES.md 참고
+      - name: 규칙표 검사
+        run: bash scripts/harness/check-rules.sh
+      - name: Core 는 Foundation 만(설계서 S1)
+        run: bash scripts/harness/check-core-imports.sh
+      - name: 하드코딩한 색 검사
+        run: bash scripts/harness/check-tokens.sh
+      - name: 기능 지도 검사
+        run: bash scripts/harness/check-map.sh
+      # 경고만(실패시키지 않음): 문서가 전환을 따라오는지·실수 기록이 멈췄는지. 전체 이력이 필요하다
+      - name: 문서 밀림 점검(경고)
+        run: git fetch --unshallow --quiet || true; bash scripts/harness/check-drift.sh
+      - name: 하네스 시험
+        run: for t in scripts/harness/tests/*.test.sh; do bash "$t" || exit 1; done

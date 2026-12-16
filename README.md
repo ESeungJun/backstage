@@ -107,7 +107,7 @@ Development builds keep their records in a separate `Backstage-dev` folder so th
 | `docs/` | Design notes, decision log, QA checklist, design system (in Korean) |
 | `VERSION` | App version; a release tag must match it (`v2.0.0`) |
 
-Every push and pull request runs `swift build` and `swift test` (`.github/workflows/ci.yml`).
+Every push and pull request runs `swift build`, `swift test` and the code-rule checks in `scripts/harness/` (rules in `docs/RULES.md`) via `.github/workflows/ci.yml`.
 Pushing a `v*` tag makes GitHub Actions build the universal app, sign it with a Developer ID, notarize the app and the DMG, and publish `Backstage-macOS.dmg` as a release.
 Required secrets: `MAC_CERT_P12`, `MAC_CERT_PASSWORD`, `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`.
 
