@@ -28,6 +28,9 @@ jobs:
         run: bash scripts/harness/check-tokens.sh
       - name: 기능 지도 검사
         run: bash scripts/harness/check-map.sh
+      # 이 워크플로가 하네스 검사·시험을 다 부르는지(CI 를 옮길 때 빠지지 않게, keel #121)
+      - name: CI 단계 누락 검사
+        run: bash scripts/harness/check-ci.sh
       # 경고만(실패시키지 않음): 문서가 전환을 따라오는지·실수 기록이 멈췄는지. 전체 이력이 필요하다
       - name: 문서 밀림 점검(경고)
         run: git fetch --unshallow --quiet || true; bash scripts/harness/check-drift.sh
