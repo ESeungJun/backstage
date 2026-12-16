@@ -22,6 +22,7 @@
 | 5 | launchd 작업은 `launchctl print` 로 읽기만 한다 | 설계서 S2 | 글 | | 지금 호출은 모두 `print`. 쓰기 명령이 필요해지면 먼저 설계서를 고친다 |
 | 6 | 끄기 전 PID 재확인, 시스템 프로그램·Backstage 자신은 끄지 않는다 | 설계서 S3 | `Sources/BackstageCore/AppGroups.swift` | `Tests/BackstageCoreTests/AppGroupTests.swift` | `canQuit`·`sameProgram` 을 `swift test` 가 확인 |
 | 7 | `ps` 는 프로그램 화면이 보일 때만 돌고, 움직임은 Core Animation 이 그린다 | 설계서 S4 | 글 | | 앱 자체 CPU 는 `docs/QA체크.md` 측정값으로 본다 |
+| 8 | CI 자리가 하네스 검사·시험을 다 부른다 | keel #121 | `scripts/harness/check-ci.sh` | `scripts/harness/tests/check-ci.test.sh` | CI 자리는 `.github/workflows/ci.yml`. 검사를 더하거나 CI 를 옮기면 같은 PR 에서 고친다 |
 
 ## keel 기본과 다른 점
 
