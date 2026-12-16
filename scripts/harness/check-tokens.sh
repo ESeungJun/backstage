@@ -2,7 +2,7 @@
 # 하드코딩한 색 검사. 저장소 루트에서 실행한다: bash scripts/harness/check-tokens.sh [예외 파일]
 #   기존 저장소에 처음 붙일 때: bash scripts/harness/check-tokens.sh --baseline [예외 파일]
 #     지금 위반이 있는 파일을 예외 파일 끝에 `경로  # 기준선 날짜, n곳` 으로 더하고 0으로 끝난다(이미 예외인 파일은 건너뜀).
-#   찾는 것: #rgb·#rrggbb·#rrggbbaa, rgb()·rgba()·hsl()·hsla()(숫자 값), Color(0x…) (웹·Android·iOS 코드와 스타일 파일)
+#   찾는 것: #rgb·#rrggbb·#rrggbbaa, rgb()·rgba()·hsl()·hsla()(숫자 값), Color(0x…), Swift 색 생성자 Color(red:…)·NSColor(white:…) 등 (웹·Android·iOS 코드와 스타일 파일)
 #   안 찾는 것: 주석(// …, /* … */), 토큰을 쓴 hsl(var(--…)), svg 자산, 심볼릭 링크
 #   예외: scripts/harness/tokens.allow 에 한 줄에 경로 하나(글롭 가능). 토큰 파일과 기준선(기존 위반)을 적는다.
 #         형식: `src/styles/tokens.css  # 토큰 원본` / `src/old/*.tsx  # 기준선, 이슈 #12`
@@ -13,7 +13,9 @@ allow="${1:-scripts/harness/tokens.allow}"
 style='css|scss|sass|less|html|xml'
 code='ts|tsx|js|jsx|mjs|cjs|vue|svelte|kt|kts|java|swift|dart'
 hex='#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})([^0-9A-Za-z_-]|$)'
-fn='(rgba?|hsla?)\([[:space:]]*[0-9.]|Color\(0x[0-9A-Fa-f]{6,8}'
+# 이 저장소에서 더함(#4): Swift 색 생성자 Color(red:…)·NSColor(white:…)·UIColor(hue:…)·CGColor(gray:…) 등
+swiftc='(NS|UI|CG)?Color\([[:space:]]*(red|white|gray|hue|srgbRed|displayP3Red|calibratedRed|calibratedWhite|calibratedHue|deviceRed|deviceWhite|deviceHue|genericGray|genericGamma22White|genericGamma22Gray)[[:space:]]*:'
+fn="(rgba?|hsla?)\\([[:space:]]*[0-9.]|Color\\(0x[0-9A-Fa-f]{6,8}|$swiftc"
 # 스타일 파일은 #hex 를 다 잡는다. 코드 파일은 값 자리(따옴표·백틱·콜론·괄호·쉼표·[·solid 뒤)만 잡는다.
 # 주석 밖의 "이슈 #123" 을 색으로 보지 않게. [ 는 Tailwind 임의값 bg-[#1a2b3c].
 pat_style="(^|[^A-Za-z0-9_&])$hex|$fn"

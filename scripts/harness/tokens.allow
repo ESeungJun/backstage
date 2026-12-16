@@ -9,3 +9,4 @@
 # src/styles/tokens.css                 # 토큰 원본
 # src/legacy/*                          # 기준선, 이슈 #12
 tools/make_icon.swift                   # 앱 아이콘 그림 도구: 그림 색 원본(화면 코드 아님), #2
+Sources/Backstage/ProcsView.swift       # 기준선 2026-12-16, 9곳(Swift 색 생성자: 장면 팔레트·hex→색 변환), #4
